@@ -3,7 +3,7 @@ version: "5.0"
 model: "apa-ctx:latest"
 
 # Chemins système
-base_dir: "C:\A.P.A"
+base_dir: "."
 user_home: "%USERPROFILE%"
 
 # Zones bloquées (sandbox)
@@ -28,5 +28,5 @@ required_packages:
   - aiofiles
 
 # Logs
-log_dir: "C:\A.P.A\logs"
+log_dir: "./logs"
 log_level: "INFO"

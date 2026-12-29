@@ -1,6 +1,6 @@
 {
   "system": {
-    "base_dir": "C:\\A.P.A",
+    "base_dir": ".",
     "safe_mode": false,
     "auto_backup": true,
     "backup_retention_days": 7
@@ -12,7 +12,11 @@
       "C:\\Program Files",
       "C:\\Users"
     ],
-    "allowed_operations": ["read", "write", "delete"],
+    "allowed_operations": [
+      "read",
+      "write",
+      "delete"
+    ],
     "require_confirmation_for_critical_ops": true
   },
   "memory": {
@@ -36,9 +40,7 @@
   },
   "custom_tools": {
     "enabled": [
-      "custom_audit_sante.py",
-      "custom_cleanup.py",
-      "custom_backup.py"
+      "custom_audit_sante.py"
     ]
   }
 }
