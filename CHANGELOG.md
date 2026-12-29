@@ -1,19 +1,10 @@
 # Changelog
 
-## [1.2.0] - 2026-12-29
-
-### Ajouté
-- Modèle dérivé `apa-ctx:fr` via `Modelfile.apa-ctx-fr` (`num_ctx: 8192`, identité système FR, support `thinking: false`).
+## [1.1.0] - 2026-12-29
 
 ### Modifié
-- `config/config.yaml` : migration du modèle actif vers `apa-ctx:fr`.
-- `apa_ui/apa_bridge.py` :
-  - Streaming activé pour les appels hors outils (`stream: true`, `think: false`) et mode synchrone conservé avec `tools` pour préserver la structure des appels d'outils.
-  - Timeout par défaut relevé à 300 s (`APA_MAX_CHAT_TIMEOUT` par défaut à 600 s).
-  - Remplacement du faux retour `"Fin de session..."` en cas de réponse vide par un fallback sans `tools` puis un message d'erreur explicite.
+- Modèle dérivé `apa-ctx:fr` via `Modelfile.apa-ctx-fr` (`num_ctx: 8192`, identité FR, `thinking: false`) et `config/config.yaml` aligné.
+- `apa_ui/apa_bridge.py` : streaming dynamique (désactivé avec `tools`, actif hors `tools`), `think: false` en streaming, timeout par défaut à 300 s, fallback sans `tools` et message d'erreur explicite à la place du faux retour de fin de session.
 
-### Nettoyage / Ops
+### Nettoyage
 - Archivage des traces de test dans `.apa_state/archives/test_conv_*.jsonl` et remise à zéro de `.apa_state/conversation_history.jsonl`.
-
-### Connu / Prochain chantier
-- `APA_FORCE_TOOL_RETRY_V4` déclenche encore `tool_list` / `runtime_capabilities` sur certains messages courts, ajoutant de la latence.
