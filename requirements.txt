@@ -1,3 +1,5 @@
-# Dependances minimales A.P.A (a ajuster selon votre environnement)
-requests>=2.31.0
+﻿requests>=2.31.0
 PyYAML>=6.0
+pydantic>=2.0.0
+pandas>=2.0.0
+aiofiles>=23.0.0
