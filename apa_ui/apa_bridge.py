@@ -232,14 +232,17 @@ def _separate_attachments(images: List[Dict[str, Any]], files: List[Dict[str, An
 
 
 # APA_LOOP_A2_GUARD_V1
-APA_MAX_CHAT_TIMEOUT = float(os.environ.get("APA_MAX_CHAT_TIMEOUT", "360"))
-def _ollama_post_chat(messages, tools=None, num_predict=None, timeout=120):
+APA_MAX_CHAT_TIMEOUT = float(os.environ.get("APA_MAX_CHAT_TIMEOUT", "600"))
+def _ollama_post_chat(messages, tools=None, num_predict=None, timeout=300):
     url = f"{OLLAMA_URL.rstrip('/')}/api/chat"
+    use_stream = not bool(tools)
     payload = {
         "model": MODEL,
         "messages": messages,
-        "stream": False,
+        "stream": use_stream,
     }
+    if use_stream:
+        payload["think"] = False
     if tools:
         payload["tools"] = tools
     options = {}
@@ -258,8 +261,30 @@ def _ollama_post_chat(messages, tools=None, num_predict=None, timeout=120):
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
-            return json.loads(raw)
+            if not use_stream:
+                raw = resp.read().decode("utf-8", errors="replace")
+                return json.loads(raw)
+            chunks = []
+            last_obj = {}
+            for line in resp:
+                line = line.strip()
+                if not line:
+                    continue
+                obj = json.loads(line.decode("utf-8", errors="replace"))
+                last_obj = obj
+                msg = obj.get("message") or {}
+                if msg.get("content"):
+                    chunks.append(msg["content"])
+                if obj.get("done"):
+                    break
+            if chunks or last_obj:
+                merged = dict(last_obj)
+                merged["message"] = {
+                    "role": (last_obj.get("message") or {}).get("role", "assistant"),
+                    "content": "".join(chunks),
+                }
+                return merged
+            return {}
     except urllib.error.URLError as exc:
         raise RuntimeError(f"Ollama /api/chat inaccessible ({url}) : {exc}") from exc
 
@@ -482,7 +507,16 @@ def _agent_turn(message: str, images: List[Dict[str, Any]], files: List[Dict[str
             mode = "multipass_vision" if vision_note else ("apa_core_tools" if used_tools else "apa_core_fast")
             _log_event("agent", f"Reponse OK ({len(short)} car., {mode})", "ok")
             return {"ok": True, "tool": mode, "reply": short}
-        return {"ok": False, "tool": "error", "reply": "Fin de session, mémoire sauvegardée, à la prochaine fois."}
+        try:
+            fb_data = _ollama_post_chat(msgs, tools=None, num_predict=MAX_TOKENS)
+            fb_txt = ((fb_data.get("message") or {}).get("content") or "").strip()
+        except Exception as fb_exc:
+            fb_txt = ""
+        if fb_txt:
+            _append_persisted_msg({"role": "assistant", "content": fb_txt})
+            _log_event("agent", f"Fallback sans tools OK ({len(fb_txt)} car.)", "ok")
+            return {"ok": True, "tool": "apa_core_fallback", "reply": fb_txt}
+        return {"ok": False, "tool": "error", "reply": "Erreur : reponse vide du modele Ollama (aucun contenu recu)."}
     if used_tools:
         msgs.append({"role": "user", "content": "Synthese complete, structuree et fidele basee uniquement sur les resultats des outils ci-dessus."})
         try:

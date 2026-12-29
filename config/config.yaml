@@ -1,6 +1,6 @@
 # Configuration APA V5 - Système Local
 version: "5.0"
-model: "apa-ctx:latest"
+model: "apa-ctx:fr"
 
 # Chemins système
 base_dir: "."
