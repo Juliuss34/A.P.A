@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 VERSION = "5.0"
-BASE_DIR = Path(os.environ.get("APA_BASE_DIR", r"C:\A.P.A")).resolve()
+BASE_DIR = Path(os.environ.get("APA_BASE_DIR", Path(__file__).resolve().parents[1])).resolve()
 ACTIVE_USER_ID = os.environ.get("APA_USER_ID", "default").strip() or "default"
 USER_HOME = Path.home()
 

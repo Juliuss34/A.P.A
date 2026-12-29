@@ -1,11 +1,11 @@
 ﻿from __future__ import annotations
 
-import base64, json, os, re, sys, threading, time, urllib.error, urllib.request, uuid
+import base64, json, os, re, shutil, sys, threading, time, urllib.error, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List
 
-BASE_DIR = Path(os.environ.get("APA_BASE_DIR", r"C:\A.P.A"))
+BASE_DIR = Path(os.environ.get("APA_BASE_DIR", Path(__file__).resolve().parents[1]))
 UI_DIR = BASE_DIR / "apa_ui"
 # --- APA_UPLOAD_GUARD_V1 ---
 APA_MAX_IMG_BYTES  = int(os.environ.get("APA_MAX_IMG_BYTES", str(8 * 1024 * 1024)))
@@ -133,7 +133,7 @@ import json as _json, hashlib as _hashlib, subprocess as _subprocess, sys as _sy
 
 import threading as _threading
 _PIPER_LOCK = _threading.Lock()
-VOICES_DIR = _Path(r"C:\A.P.A\voices")
+VOICES_DIR = BASE_DIR / "voices"
 PROFILES_PATH = VOICES_DIR / "profiles.json"
 TMP_AUDIO_DIR = VOICES_DIR / "_tmp"
 
@@ -364,7 +364,7 @@ def _is_voice_or_simple(message: str, has_media: bool) -> bool:
 
 # APA_MEMORY_A3_V1
 def _load_workspace_profile_hint() -> str:
-    prof = Path(r"C:\A.P.A\workspace\contexte\profil.md")
+    prof = BASE_DIR / "workspace" / "contexte" / "profil.md"
     if not prof.exists():
         return ""
     try:
@@ -415,7 +415,7 @@ def _agent_turn(message: str, images: List[Dict[str, Any]], files: List[Dict[str
         {
             "role": "system",
             "content": (
-                "Tu es A.P.A, assistant vocal local de C:\\A.P.A. Reponds en francais de facon claire et structuree, sans tronquer les details utiles. "
+                "Tu es A.P.A, assistant vocal local. Reponds en francais de facon claire et structuree, sans tronquer les details utiles. "
                 "Ne mentionne jamais qu'un outil OS a ete installe sans confirmation. "
                 "N'affirme jamais avoir appele un outil sans un retour tool reel. Si un outil de controle runtime manque, dis-le clairement."
             ),
@@ -533,8 +533,8 @@ def _agent_turn(message: str, images: List[Dict[str, Any]], files: List[Dict[str
 
 # APA_SCOPE_B1_V1
 APA_ALLOWED_ROOTS = (
-    Path(r"C:\A.P.A\workspace\notes").resolve(),
-    Path(r"C:\A.P.A\workspace\contexte").resolve(),
+    (BASE_DIR / "workspace" / "notes").resolve(),
+    (BASE_DIR / "workspace" / "contexte").resolve(),
 )
 APA_BLOCKED_TOKENS = (
     "edge_profile",
@@ -803,7 +803,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # APA_BRIDGE_SHORTCUTS_V1
     SHORTCUTS_FILE = Path(__file__).resolve().parent / "shortcuts.json"
-    ALLOWED_DIRS = {Path(r"C:\A.P.A").resolve(), Path(r"C:\A.P.A\apa_ui").resolve()}
+    ALLOWED_DIRS = {BASE_DIR.resolve(), UI_DIR.resolve()}
 
     def _load_shortcuts(self):
         if not self.SHORTCUTS_FILE.exists(): return []
@@ -955,7 +955,7 @@ class Handler(BaseHTTPRequestHandler):
             approved = bool(payload.get("approved"))
             self._send_json(200, _resolve_permission(perm_id, approved)); return
         if self.path == "/api/hud/clear":
-            base = Path(os.environ.get("APA_BASE_DIR", r"C:\A.P.A"))
+            base = BASE_DIR
             for p in (base / ".apa_state" / "conversation_history.jsonl", base / "apa_ui" / "hud_history.json"):
                 try:
                     if p.exists():
@@ -966,7 +966,7 @@ class Handler(BaseHTTPRequestHandler):
             _log_event("ui", "HUD vide (nouvelle conv)", "ok")
             self._send_json(200, {"ok": True, "cleared": True}); return
         if self.path == "/api/end_session":
-            base = Path(os.environ.get("APA_BASE_DIR", r"C:\\A.P.A"))
+            base = BASE_DIR
             info = _apa_write_end_session_marker(base, reason="api_end_session")
             return self._send_json(200, {"ok": True, "reply": "Fin de session, mémoire sauvegardée, à la prochaine fois.", "session": info})
         if self.path != "/api/chat":

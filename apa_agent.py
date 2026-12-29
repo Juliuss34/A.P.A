@@ -84,7 +84,7 @@ import json as _json_persist
 from datetime import datetime as _dt_persist
 from pathlib import Path as _Path_persist
 
-_PERSIST_DIR = _Path_persist(r"C:\A.P.A\.apa_state")
+_PERSIST_DIR = cfg.BASE_DIR / ".apa_state"
 _PERSIST_CONV_FILE = _PERSIST_DIR / "conversation_history.jsonl"
 _PERSIST_STATE_FILE = _PERSIST_DIR / "checkpoint.json"
 

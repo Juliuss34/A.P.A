@@ -6,7 +6,7 @@ from pathlib import Path
 
 import webview
 
-BASE = Path(r"C:\A.P.A\apa_ui")
+BASE = Path(__file__).resolve().parent
 BRIDGE = BASE / "apa_bridge.py"
 URL = "http://127.0.0.1:8765"
 
