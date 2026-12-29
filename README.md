@@ -1,4 +1,4 @@
-# A.P.A - Assistant Personnel Automatise
+# A.P.A - Autonomous Personal Agents
 
 Statut : developpement actif (v1.1 de reference, en preparation de V2). Voir DISCLAIMER.md et MENTIONS_LEGALES.md.
 
