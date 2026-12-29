@@ -1,0 +1,47 @@
+﻿# Backups & archives
+.code_backups/
+_bak_archive/
+apa_ui/_bak_archive/
+snapshots/
+*.bak
+*.bak_*
+
+# Runtime, caches & logs
+__pycache__/
+*.pyc
+apa_ui/edge_profile/
+apa_ui/logs/
+.apa_state/rag_index.sqlite*
+
+# Runtime & caches
+.apa_state/
+.cache_v45/
+sessions/
+actions.log
+notes/.backups/
+notes/audit.jsonl
+notes/brouillon-scan.md
+notes/memoire-conversations.md
+notes/consommation-et-finances.md
+notes/habitudes-et-centres-interet.md
+notes/journal-observations.md
+notes/profil-et-contexte.md
+
+# Brouillons / doublons locaux
+REPRISE_JAVIS.txt
+lanceur.bat.py
+run_apa_ollama.ps1.txt
+_patch_tts.py
+
+# Logs, checkpoints & temp artifacts
+apa_ui/*.log
+apa_ui/uploads/
+archives/
+users/default/checkpoints/
+users/default/notes/.backups/
+users/default/notes/.trash/
+users/default/notes/train_live.log
+voices/_tmp/
+voices/test_piper.wav
+
+users/juliu/

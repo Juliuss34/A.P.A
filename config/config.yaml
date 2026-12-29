@@ -1,0 +1,32 @@
+# Configuration APA V5 - Système Local
+version: "5.0"
+model: "apa-ctx:latest"
+
+# Chemins système
+base_dir: "C:\A.P.A"
+user_home: "%USERPROFILE%"
+
+# Zones bloquées (sandbox)
+blocked_paths:
+  - "C:\\Windows"
+  - "C:\\Program Files"
+  - "C:\\Users\\*"
+  - "C:\\System32"
+
+# Services externes
+external_services:
+  finance: true
+  news: true
+  user_profile: true
+  weather: true
+
+# Packages requis (si manquants)
+required_packages:
+  - pydantic
+  - requests
+  - pandas
+  - aiofiles
+
+# Logs
+log_dir: "C:\A.P.A\logs"
+log_level: "INFO"

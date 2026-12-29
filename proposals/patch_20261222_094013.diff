@@ -1,0 +1,59 @@
+﻿# Raison : Ajout Zero-Trust Loop inspiré Guard Agent-OS 2026 : validation type-safe, sandbox pour mutations critiques, interdiction zones interdites. Nécessite validation humaine user (gross modification).
+
+--- apa_agent.py
++++ proposals/apa_agent_20261222_094013.py
+@@ -107,4 +107,54 @@
+ 
+ ALLOWED_READ_ROOTS = get_useful_roots()
++
++
++# Zero-Trust Validation (inspiré Guard Agent-OS 2026)
++from tools.path_validator import PathValidator
++from tools.sandbox_runner import SandboxRunner
++
++PATH_VALIDATOR = PathValidator()
++SANDBOX_RUNNER = SandboxRunner()
++
++
++def zero_trust_validate(action: dict, context: str) -> bool:
++    """
++    Validation à 3 niveaux avant mutation (Zero-Trust Loop).
++    
++    Args:
++        action: Dictionnaire de l'action ({'path', 'type', ...})
++        context: Contexte pour la décision
++        
++    Returns:
++        bool: True si validation réussie, False sinon
++    """
++    # Niveau 1 : Type-safe validation (Path vs str)
++    path = action.get('path')
++    if not isinstance(path, Path):
++        append_audit(f"Zero-Trust blocked: type-safe violation - path must be Path", level="HIGH")
++        return False
++    
++    # Niveau 2 : Isolation sandbox pour mutations critiques
++    action_type = action.get('type', '')
++    if action_type in ['write_system', 'delete_trash', 'execute_shell']:
++        try:
++            SANDBOX_RUNNER.pre_validate(action)
++        except Exception as e:
++            append_audit(f"Zero-Trust blocked (sandbox): {e}", level="HIGH")
++            return False
++    
++    # Niveau 3 : Validation humaine pour mutations critiques
++    if action_type in ['write_system', 'delete_trash']:
++        if not ask_confirm(f"Mutation critique : {path} ({action_type})", context):
++            append_audit(f"Zero-Trust blocked (human confirm): {path}", level="HIGH")
++            return False
++    
++    # Niveau 4 : Validation path (interdiction zones interdites)
++    try:
++        PATH_VALIDATOR.validate_path(path)
++    except PermissionError as e:
++        append_audit(f"Zero-Trust blocked (path): {e}", level="HIGH")
++        return False
++    
++    return True
+ 
+ 

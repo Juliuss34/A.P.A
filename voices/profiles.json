@@ -1,0 +1,18 @@
+﻿[
+  {
+    "id": "browser_default",
+    "label": "Voix navigateur (repli)",
+    "engine": "browser",
+    "lang": "fr-FR",
+    "default": false
+  },
+  {
+    "id": "piper_siwis",
+    "label": "Piper FR — Siwis (local)",
+    "engine": "piper",
+    "lang": "fr-FR",
+    "model": "C:\\A.P.A\\voices\\piper\\fr_FR-siwis-medium.onnx",
+    "config": "C:\\A.P.A\\voices\\piper\\fr_FR-siwis-medium.onnx.json",
+    "default": true
+  }
+]

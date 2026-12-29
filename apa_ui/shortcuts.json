@@ -1,0 +1,44 @@
+{
+  "shortcuts": [
+    {
+      "id": "selftest",
+      "label": "Auto-test pont & Ollama",
+      "kind": "selftest",
+      "confirm": false
+    },
+    {
+      "id": "hud_clear",
+      "label": "Vider HUD",
+      "kind": "hud_clear",
+      "confirm": false
+    },
+    {
+      "id": "ollama_tags",
+      "label": "Lister modeles Ollama",
+      "kind": "ollama_tags",
+      "confirm": false
+    },
+    {
+      "id": "open_apa_dir",
+      "label": "Ouvrir dossier C:\\A.P.A",
+      "kind": "open_dir",
+      "target": "C:\\A.P.A",
+      "confirm": false
+    },
+    {
+      "id": "audit_status",
+      "label": "Audit statut pont & Ollama",
+      "kind": "ollama_tags",
+      "confirm": false
+    },
+    {
+      "id": "save-mem",
+      "command": "/save-mem",
+      "label": "Sauvegarder la memoire de session",
+      "description": "Resume la session courante et envoie vers POST /api/memory/commit",
+      "method": "POST",
+      "url": "http://127.0.0.1:8765/api/memory/commit",
+      "enabled": true
+    }
+  ]
+}

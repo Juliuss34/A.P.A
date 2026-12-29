@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-24T02:48:05.879495+00:00",
+  "base_dir": "C:\\A.P.A",
+  "free_disk_gb": 80.68,
+  "reports_indexed": 1,
+  "audit_script_present": false,
+  "checkpoint": {
+    "updated_at": "2026-12-24T00:09:05.006939",
+    "note": "history_injected_once",
+    "added": 16
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "system": {
+    "base_dir": "C:\\A.P.A",
+    "safe_mode": false,
+    "auto_backup": true,
+    "backup_retention_days": 7
+  },
+  "security": {
+    "zero_trust_enabled": true,
+    "blocked_prefixes": [
+      "C:\\Windows",
+      "C:\\Program Files",
+      "C:\\Users"
+    ],
+    "allowed_operations": ["read", "write", "delete"],
+    "require_confirmation_for_critical_ops": true
+  },
+  "memory": {
+    "log_file": "audit.jsonl",
+    "config_file": "config.json",
+    "action_log": "actions.log",
+    "max_log_size_mb": 100,
+    "auto_rotate_logs": true
+  },
+  "workflows": {
+    "enabled": [
+      "health_audit",
+      "cleanup_unused",
+      "backup_critical"
+    ],
+    "schedule": {
+      "health_audit": "daily",
+      "cleanup_unused": "weekly",
+      "backup_critical": "daily"
+    }
+  },
+  "custom_tools": {
+    "enabled": [
+      "custom_audit_sante.py",
+      "custom_cleanup.py",
+      "custom_backup.py"
+    ]
+  }
+}
