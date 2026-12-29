@@ -1,10 +1,10 @@
 # A.P.A - Assistant Personnel Automatise
 
-> Statut : developpement actif (v1.1 de reference, en preparation de V2). Voir DISCLAIMER.md et MENTIONS_LEGALES.md.
+Statut : developpement actif (v1.1 de reference, en preparation de V2). Voir DISCLAIMER.md et MENTIONS_LEGALES.md.
 
 ## Installation rapide (test local)
-1. Installer Python 3.11+ et Ollama (http://127.0.0.1:11434).
-2. Cloner le depot dans C:\A.P.A : git clone https://github.com/Juliuss34/A.P.A.git C:\A.P.A
+1. Installer Python 3.11+ et Ollama ([http://127.0.0.1:11434](http://127.0.0.1:11434)).
+2. Cloner le depot dans C:\A.P.A : git clone [https://github.com/Juliuss34/A.P.A.git](https://github.com/Juliuss34/A.P.A.git) C:\A.P.A
 3. Aller dans le dossier : Set-Location C:\A.P.A
 4. Installer les dependances : python -m pip install -r requirements.txt
 5. Creer le modele local : ollama create apa-ctx:latest -f .\Modelfile.apa-ctx-fr
