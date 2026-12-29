@@ -1,4 +1,4 @@
-﻿# Backups & archives
+# Backups & archives
 .code_backups/
 _bak_archive/
 apa_ui/_bak_archive/
@@ -45,3 +45,5 @@ voices/_tmp/
 voices/test_piper.wav
 
 users/juliu/
+apa_ui/memory_state.json
+hud_history.json
